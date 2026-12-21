@@ -15,6 +15,9 @@ fn main() {
     .read_line(&mut guess)
     .expect("Failed to read line");
   
+    // this following guess is a shadow variable, used idiomatically particularly
+    // for conversions of one type to another, i.e. a shadow
+
     let guess: u32 = guess.trim().parse().expect("Please type a number!");
     println!("You guessed: {guess}");
 
@@ -22,9 +25,8 @@ fn main() {
         Ordering::Less => println!("Too small!"),
         Ordering::Greater => println!("Too big!"),
         Ordering::Equal => print!("You win!"),
-    }  
+    } // end match 
     println!("The secret number is: {secret_number}");
-    }
-
-    
+    } // end loop
+   
 }
