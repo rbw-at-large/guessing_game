@@ -18,13 +18,20 @@ fn main() {
     // this following guess is a shadow variable, used idiomatically particularly
     // for conversions of one type to another, i.e. a shadow
 
-    let guess: u32 = guess.trim().parse().expect("Please type a number!");
+    let guess: u32 = match guess.trim().parse(){
+        Ok(num) => num,
+        Err(_) => continue,
+    };
     println!("You guessed: {guess}");
 
     match guess.cmp(&secret_number) {
         Ordering::Less => println!("Too small!"),
         Ordering::Greater => println!("Too big!"),
-        Ordering::Equal => print!("You win!"),
+        Ordering::Equal => {
+            println!("You win!");
+            break;
+        }
+        
     } // end match 
     println!("The secret number is: {secret_number}");
     } // end loop
